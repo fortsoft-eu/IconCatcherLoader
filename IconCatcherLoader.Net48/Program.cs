@@ -190,6 +190,9 @@ namespace IconCatcherLoader {
                 startInfo.FileName = executable;
                 startInfo.WorkingDirectory = workingDirectory;
                 startInfo.UseShellExecute = false;
+                string compatibilityLayers = startInfo.EnvironmentVariables["__COMPAT_LAYER"];
+                startInfo.EnvironmentVariables["__COMPAT_LAYER"] =
+                    (compatibilityLayers + " DisableNXShowUI").Trim();
 
                 Process startedProcess = Process.Start(startInfo);
                 if (startedProcess == null) {
